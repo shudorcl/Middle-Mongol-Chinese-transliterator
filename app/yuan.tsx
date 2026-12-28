@@ -41,3 +41,33 @@ export function YuanReadings({word}: {word: string}) {
     <p>宁指宁继福，杨指杨耐思。数字为数据行号。列出同形字各读，未判定具体音写用哪一读。</p>
   </details>;
 }
+
+type Hit={han:string; reason:string; line:number; book:number}
+const bySound=new Map<string,Hit[]>()
+function key(sound:string){
+  return sound.replace(/^[ʔʡ]/,"").replace(/ʻ/g,"ʰ").replace(/ɡ/g,"g")
+    .replace(/ɑ/g,"a").replace(/ɔ/g,"o").replace(/ɛ/g,"e")
+    .replace(/w$/,"u").replace(/j$/,"i")
+}
+for(const [han,books] of Object.entries(index)){
+  books.forEach((rows,book)=>{
+    for(const [line,,,sound,other] of rows){
+      for(const value of book?[sound]:[sound,other]){
+        if(!value)continue
+        const k=key(value)
+        const hits=bySound.get(k)??[]
+        if(hits.some(h=>h.han===han))continue
+        const source=book?"蒙古字韻 · unt":value===sound?"中原音韻 · 宁继福":"中原音韻 · 杨耐思"
+        hits.push({han,reason:source+" "+value+" · 第 "+line+" 行",line:Number(line),book})
+        bySound.set(k,hits)
+      }
+    }
+  })
+}
+for(const hits of bySound.values())hits.sort((a,b)=>a.book-b.book||a.line-b.line)
+export function yuanMatches(target:string){
+  if(!/[aeiouüö]/u.test(target))return []
+  const ipa=target.replace(/^č/,"tʂ").replace(/^ǰ/,"dʐ").replace(/^š/,"ʂ")
+    .replace(/^q/,"k").replace(/^γ/,"g").replace(/ng$/,"ŋ").replace(/ü/g,"y")
+  return bySound.get(key(ipa))??[]
+}

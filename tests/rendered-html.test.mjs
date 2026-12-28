@@ -123,3 +123,10 @@ test("edited IPA preserves affricates, stress-independent vowels and rhotic endi
   assert.ok(readIpa("???").error);
   assert.ok(readIpa("").error);
 });
+
+test("Yuan reverse lookup retains source rows and separates the kau gap", async () => {
+  const index=JSON.parse(await readFile(new URL("../app/yuan.json",import.meta.url),"utf8"));
+  assert.ok(Object.keys(index).length>8800);
+  assert.ok(index["交"][0].some(([line,,,sound])=>line==="3540"&&sound==="kau"));
+  assert.ok(index["高"][1].some(row=>row[3]==="kaw"));
+});

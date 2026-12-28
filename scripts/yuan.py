@@ -20,8 +20,8 @@ for i,(repo,rev,name,key,fields) in enumerate(sources):
     with (path/name).open(encoding='utf-8-sig') as f:
         for n,row in enumerate(csv.DictReader(f,delimiter='\t'),2):
             ch=row[key]
-            if ch in chars:
+            if len(ch)==1 and re.fullmatch(r'[\u3400-\u9fff\U00020000-\U000323af]',ch):
                 data.setdefault(ch,[[],[]])[i].append([str(n),*(row[k] for k in fields)])
         print(repo,n-1,sum(bool(v[i]) for v in data.values()))
-print(len(chars),len(data),sorted(chars-set(data)))
+print(len(chars),len(data),len(chars.intersection(data)))
 (root/'app/yuan.json').write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':')),encoding='utf8')

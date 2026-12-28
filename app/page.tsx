@@ -5,7 +5,7 @@ import { ScriptPanel } from "./script-panel";
 import { convertScript } from "./mongolian";
 import { LineIndex } from "./line-index";
 import { chineseUrl, historyIndex, historyRows, streetUrl } from "./history";
-import { YuanReadings, yuanNotes } from "./yuan";
+import { YuanReadings, yuanNotes, yuanMatches } from "./yuan";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -50,6 +50,7 @@ type OutputUnit = {
   note?: string;
   ref?: string;
   witness?: boolean;
+  inferred?: Record<string,string>;
 };
 
 type DraftUnit = Omit<OutputUnit, "id">;
@@ -159,7 +160,7 @@ function bare(source: string): DraftUnit | undefined {
     candidates: [value], status: "mapped", note: "独立辅音 · 原表韵母栏空白" };
 }
 
-function parseRomanSegment(segment: string, rank: number) {
+function parseRomanSegment(segment: string, rank: number,infer=false) {
   const text = normalizeRoman(segment);
   type Path = { cost: number; units: DraftUnit[] };
   const dp: Path[][] = Array.from({length: text.length + 1}, () => []);
@@ -176,7 +177,7 @@ function parseRomanSegment(segment: string, rank: number) {
       // Prefer ba-na over ban-a when either boundary covers the full word.
       const next = text[i+def.text.length] ?? "";
       const stranded = /[nm]$/.test(def.text) && /^[aeiouöüē]$/.test(next);
-      extend(unit, unit.candidates.length ? (stranded ? 2 : 1) : 1000);
+      extend(unit, unit.candidates.length ? (stranded ? 2 : 1) : infer&&yuanMatches(def.text).length ? 1.8 : 1000);
     }
     // A documented CV should not compete with an artificial C + V split.
     const consonant = bare(text[i]);
@@ -245,7 +246,7 @@ function attachCoda(draft: PhoneticDraft | undefined, consonant: string) {
   return true;
 }
 
-function romanApproxSyllables(word: string, rank: number) {
+function romanApproxSyllables(word: string, rank: number, infer=false) {
   const normalized = normalizeRomanApproxLetters(word);
   const drafts: PhoneticDraft[] = [];
   if ((!normalized && word) || /[^\p{Script=Latin}\p{M}’ʼ']/u.test(word)) return [unknownUnit(word)];
@@ -284,7 +285,7 @@ function romanApproxSyllables(word: string, rank: number) {
     }
   }
 
-  return drafts.flatMap(draft => estimatedUnits(draft, "罗马音估读", rank));
+  return drafts.flatMap(draft => estimatedUnits(draft, "罗马音估读", rank,infer));
 }
 
 const ARPA_VOWEL_TO_RHYME: Record<string, string> = {
@@ -352,9 +353,10 @@ function resolvePhoneticDraft(draft: PhoneticDraft, note: string, rank: number) 
   return unitFromDefinition(definition.text, definition, note);
 }
 
-function estimatedUnits(draft: PhoneticDraft, note: string, rank: number): DraftUnit[] {
+function estimatedUnits(draft: PhoneticDraft, note: string, rank: number, infer=false): DraftUnit[] {
   const direct = resolvePhoneticDraft(draft, note, rank);
   if (rank===2 || direct.candidates.length || draft.inserted) return [direct];
+  if(infer && yuanMatches(direct.normalized).length)return [direct];
   if (draft.rhyme==="au" || draft.rhyme==="oi") {
     const splitNote=note+" · 缺格拆韵 "+draft.rhyme+" → "+draft.rhyme.split("").join(" + ");
     const parts=[
@@ -369,7 +371,7 @@ function estimatedUnits(draft: PhoneticDraft, note: string, rank: number): Draft
   return consonant.candidates.length && vowel.candidates.length ? [consonant,vowel] : [direct];
 }
 
-function arpabetSyllables(pronunciation: string, rank: number, note = "CMUdict 发音映射") {
+function arpabetSyllables(pronunciation: string, rank: number, note = "CMUdict 发音映射", infer=false) {
   const phonemes = pronunciation.split(/\s+/).filter(Boolean);
   const vowelIndexes = phonemes
     .map((token, index) => (ARPA_VOWEL_TO_RHYME[arpaBase(token)] ? index : -1))
@@ -421,7 +423,7 @@ function arpabetSyllables(pronunciation: string, rank: number, note = "CMUdict �
     }
   }
 
-  return drafts.flatMap(draft => estimatedUnits(draft, note, rank));
+  return drafts.flatMap(draft => estimatedUnits(draft, note, rank,infer));
 }
 
 function englishWords(input: string) {
@@ -456,14 +458,14 @@ function specialUnit(source: string): DraftUnit | null {
   };
 }
 
-function parseWord(word: string, mode: Mode, rank: number, useRecords: boolean) {
+function parseWord(word: string, mode: Mode, rank: number, useRecords: boolean,infer=false) {
   const special = useRecords ? specialUnit(word) : null;
   if (special) return [special];
-  if (mode === "romanApprox") return romanApproxSyllables(word,rank);
+  if (mode === "romanApprox") return romanApproxSyllables(word,rank,infer);
   return word
     .split(/['’ʼ]+/)
     .filter(Boolean)
-    .flatMap(segment => parseRomanSegment(segment,rank));
+    .flatMap(segment => parseRomanSegment(segment,rank,infer));
 }
 
 function parseInput(
@@ -475,7 +477,9 @@ function parseInput(
   rank = 0,
   useRecords = true,
   overrides:Record<string,string> = {},
+  scope="table",
 ) {
+  const infer=scope!=="table";
   const exactSpecial = !useRecords || mode === "english" ? null : specialUnit(input.trim());
   let sequence = 0;
   if (exactSpecial) {
@@ -500,9 +504,9 @@ function parseInput(
       const manual = Object.hasOwn(overrides,key) ? readIpa(overrides[key]) : null;
       const drafts = mode === "english"
         ? manual
-          ? manual.error ? [{...unknownUnit(chunk),note:manual.error}] : arpabetSyllables(manual.arpabet,rank,"手填 IPA")
+          ? manual.error ? [{...unknownUnit(chunk),note:manual.error}] : arpabetSyllables(manual.arpabet,rank,"手填 IPA",infer)
           : pronunciation
-          ? arpabetSyllables(pronunciation.arpabet,rank)
+          ? arpabetSyllables(pronunciation.arpabet,rank,"CMUdict 发音映射",infer)
           : [{
               ...unknownUnit(chunk),
               note: lookupStatus === "loading"
@@ -511,9 +515,18 @@ function parseInput(
                   ? "词典连接失败"
                   : "CMUdict 未收录",
             }]
-        : parseWord(chunk, mode,rank,useRecords);
+        : parseWord(chunk, mode,rank,useRecords,infer);
       for (const draft of drafts) {
-        const unit = { ...draft, id: `unit-${sequence++}` };
+        const unit:OutputUnit = { ...draft, id: `unit-${sequence++}` };
+        if(infer && draft.status!=="special" && (draft.ref||draft.note?.includes("无对应格"))){
+          const hits=yuanMatches(draft.normalized)
+          const extra=hits.filter(h=>!draft.candidates.includes(h.han)).slice(0,8)
+          const fromTable=draft.candidates.slice().sort((a,b)=>Number(hits.some(h=>h.han===b))-Number(hits.some(h=>h.han===a)))
+          unit.inferred=Object.fromEntries(extra.map(h=>[h.han,h.reason]))
+          const added=extra.map(h=>h.han)
+          unit.candidates=scope==="free"?[...added,...fromTable]:[...fromTable,...added]
+          if(unit.candidates.length)unit.status="mapped"
+        }
         units.push(unit);
         parts.push({ type: "unit", unit });
       }
@@ -553,17 +566,19 @@ export default function Home() {
   const [focusWord,setFocusWord] = useState("burqan");
   const focusRecord = historyIndex.get(focusWord)!;
   const [historyQuery,setHistoryQuery] = useState("");
+  const [range,setRange]=useState("enhanced")
   const [strategy,setStrategy]=useState("approx");
   const [overrides,setOverrides]=useState<Record<string,string>>({});
   const [customRoman,setCustomRoman]=useState<string|null>(null);
   const [selectedRank, setRank] = useState(0);
   const editingRoman=mode==="romanApprox" && customRoman!==null;
+  const scope=mode!=="roman"&&!editingRoman&&strategy==="strict"?"table":range
   const plans = useMemo(
     () => Array.from({length:mode==="roman"||editingRoman?4:strategy==="approx"?2:1},(_,rank)=>
       parseInput(editingRoman?customRoman:phoneticInput,editingRoman?"roman":mode,
         pronunciationEntries,pronunciationChoices,lookupStatus,
-        mode==="roman"||editingRoman?rank:strategy==="strict"?2:strategy==="vowels"?1:rank,mode==="roman"&&useRecords,overrides)),
-    [phoneticInput,mode,pronunciationEntries,pronunciationChoices,lookupStatus,useRecords,strategy,editingRoman,customRoman,overrides],
+        mode==="roman"||editingRoman?rank:strategy==="strict"?2:strategy==="vowels"?1:rank,mode==="roman"&&useRecords,overrides,scope)),
+    [phoneticInput,mode,pronunciationEntries,pronunciationChoices,lookupStatus,useRecords,strategy,editingRoman,customRoman,overrides,scope],
   );
   const parsed = plans[selectedRank] ?? plans[0];
   const prepared = parsed.parts.map(p=>p.type==="literal"?p.value:p.unit.normalized).join("");
@@ -578,7 +593,7 @@ export default function Home() {
       const plan=plans[rank];
       if(!plan.units.length || plan.units.some(u=>!u.candidates.length))return;
       const text=plan.parts.map(p=>p.type==="literal"?p.value:pick[p.unit.id]??p.unit.candidates[0]).join("");
-      if(!list.some(x=>x.text===text))list.push({text,rank,pick,label});
+      if(!list.some(x=>x.text===text))list.push({text,rank,pick,label:plan.units.some(u=>u.inferred?.[pick[u.id]??u.candidates[0]])?"古音推拟":label});
     }
     plans.forEach((_,i)=>offer(i,{},i?(mode==="roman"||editingRoman?"另一切分":"补元音"):"首选"));
     for(let j=1;j<=5 && list.length<5;j++){
@@ -602,15 +617,16 @@ export default function Home() {
   );
 
   const witnessed = parsed.units.filter(u=>u.witness).length;
+  const inferredCount=parsed.units.filter(u=>u.inferred?.[choices[u.id]??u.candidates[0]]).length
   const mappedCount = parsed.units.filter((unit) => unit.candidates.length).length;
   const missingCount = parsed.units.length - mappedCount;
-  const coverage = parsed.units.length ? Math.round((mappedCount / parsed.units.length) * 100) : 0;
+  const coverage = parsed.units.length ? Math.round(((mappedCount-inferredCount) / parsed.units.length) * 100) : 0;
 
   useEffect(() => {
     setRank(0);
     setChoices({});
     setCopied(false);
-  }, [input, mode, pronunciationChoices, pronunciationEntries,useRecords,overrides,customRoman,strategy]);
+  }, [input, mode, pronunciationChoices, pronunciationEntries,useRecords,overrides,customRoman,strategy,scope]);
 
   useEffect(()=>{
     setOverrides({});
@@ -672,8 +688,8 @@ export default function Home() {
 
   async function copyOutput(withEvidence=false) {
     if (!output.trim()) return;
-    const source=parsed.units.map(u=>[u.normalized,choices[u.id]??u.candidates[0]??"□",u.note,u.ref??"无对应格"].filter(Boolean).join(" · "));
-    const report=[input+" → "+output,...(scriptInput?[projected.vertical+" · "+projected.roman+(mode!=="roman"?"（拟写）":script.unknown.length?"（部分未转换）":script.estimated?"（含规则转写）":"")]:[]),...(mode==="english"?lookupWords.map(w=>entriesForCopy(w)):[]),...(parsed.units.some(u=>!u.witness||u.ref?.includes("部分特殊"))?["《中古蒙漢對音表試行版（3-18v）》"]:[]),...source,...(parsed.units.some(u=>u.witness)?[chineseUrl,streetUrl]:[]),...yuanNotes(output.replace(/[^\u3400-\u9fff]/g,""))].join("\n");
+    const source=parsed.units.map(u=>[u.normalized,choices[u.id]??u.candidates[0]??"□",u.note,u.inferred?.[choices[u.id]??u.candidates[0]]?"古音推拟 · "+u.inferred[choices[u.id]??u.candidates[0]]:u.ref??"无对应格"].filter(Boolean).join(" · "));
+    const report=[input+" → "+output,...(scriptInput?[projected.vertical+" · "+projected.roman+(mode!=="roman"?"（拟写）":script.unknown.length?"（部分未转换）":script.estimated?"（含规则转写）":"")]:[]),...(mode==="english"?lookupWords.map(w=>entriesForCopy(w)):[]),...(parsed.units.some(u=>!u.inferred?.[choices[u.id]??u.candidates[0]]&&(!u.witness||u.ref?.includes("部分特殊")))?["《中古蒙漢對音表試行版（3-18v）》"]:[]),...source,...(parsed.units.some(u=>u.witness)?[chineseUrl,streetUrl]:[]),...yuanNotes(output.replace(/[^\u3400-\u9fff]/g,""))].join("\n");
     try { await navigator.clipboard.writeText(withEvidence?report:output); }
     catch { window.prompt("请复制",withEvidence?report:output); return; }
     setCopied(true);
@@ -832,6 +848,12 @@ export default function Home() {
                 <small>{editingRoman?"已手动指定转写，按学术转写查表。":strategy==="strict"?"按映射后的音节查表，不补音，缺字显示 □。":strategy==="vowels"?"给独立辅音补 a，便于逐节读出。":"优先独立辅音，缺字时尝试拆韵或补 a。"}</small>
               </div>
             )}
+            <div className="reading-settings">
+              <label>选字范围<select value={scope} disabled={mode!=="roman"&&!editingRoman&&strategy==="strict"} onChange={e=>setRange(e.target.value)}>
+                <option value="table">原表限定</option><option value="enhanced">古音增强</option><option value="free">自由拟音</option>
+              </select></label>
+              <small>{scope==="table"?"只用原表和已启用的整词特例。":(scope==="free"?"优先尝试表外字，不筛字义。":"优先表内字，缺格时反查元代拟音。")+"带 * 的字为推拟，未见于该格。"}</small>
+            </div>
             {mode==="romanApprox" && <div className="edit-sound">
               <label>估读<input aria-label="编辑罗马音估读" maxLength={240}
                 value={customRoman??(missingReading?"":prepared)}
@@ -888,7 +910,7 @@ export default function Home() {
             <div className="result-display" aria-live="polite">
               <div className="landscape" aria-hidden="true" />
               <div className={"inscription"+(output.length>5?" long":"")}>
-                <small>{witnessed>0 && witnessed===parsed.units.length?"秘史音写":parsed.units.length===1 && parsed.units[0].status==="special"?"试行表特例":"现代拟译"}</small>
+                <small>{inferredCount?"含古音推拟":witnessed>0 && witnessed===parsed.units.length?"秘史音写":parsed.units.length===1 && parsed.units[0].status==="special"?"试行表特例":"现代拟译"}</small>
                 <span>{output || "—"}</span>
                 <i>{parsed.units.map(u=>u.normalized).join(" · ")}</i>
               </div>
@@ -898,6 +920,7 @@ export default function Home() {
               <span>{witnessed===parsed.units.length && witnessed ? "音写对照" : parsed.units.every(u=>u.status==="special") && parsed.units.length ? "整词特例" : "拟译"} · {parsed.units.length} 段</span>
               <button className="cite-button" disabled={!parsed.units.length} onClick={()=>copyOutput(true)}>复制含出处</button>
               <span>{witnessed ? witnessed+" 段有秘史对照" : coverage+"% 表内覆盖"}</span>
+              {inferredCount>0&&<span>{inferredCount} 段推拟</span>}
               {missingCount > 0 && <span className="missing-stat">{missingCount} 待处理</span>}
             </div>
 
@@ -923,7 +946,7 @@ export default function Home() {
                       <strong>{unit.normalized}</strong>
                       <span>{unit.note ?? (unit.status==="missing"?"未匹配":"表内对音")}</span>
                     </div>
-                    {unit.ref && <div className="cell-ref">{unit.ref} {unit.status!=="special" && "· "+unit.initial+" + "+unit.rhyme}</div>}
+                    {unit.inferred?.[choices[unit.id]??unit.candidates[0]]?<div className="cell-ref">古音推拟 · {unit.inferred[choices[unit.id]??unit.candidates[0]]}</div>:unit.ref && <div className="cell-ref">{unit.ref} {unit.status!=="special" && "· "+unit.initial+" + "+unit.rhyme}</div>}
                     {unit.witness && <div className="witness-links">
                       <a href={chineseUrl} target="_blank" rel="noreferrer">中文音写 ↗</a>
                       <a href={historyIndex.get(normalizeKey(unit.source))?.page} target="_blank" rel="noreferrer">转写本 ↗</a>
@@ -942,7 +965,7 @@ export default function Home() {
                                 setChoices((current) => ({ ...current, [unit.id]: candidate }))
                               }
                             >
-                              {candidate}
+                              {candidate}{unit.inferred?.[candidate]?"*":""}
                             </button>
                           );
                         })}
