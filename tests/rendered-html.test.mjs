@@ -115,6 +115,11 @@ test("edited IPA preserves affricates, stress-independent vowels and rhotic endi
   assert.equal(readIpa("/tɹæns.ˈfɔɹ.mɚ/").arpabet,"T R AE N S F AO R M ER");
   assert.equal(readIpa("d͡ʒeɪmz").arpabet,"JH EY M Z");
   assert.equal(readIpa("ˈɹiːd").arpabet,"R IY D");
+  assert.equal(readIpa("[t͡ʃɒk]").arpabet,"CH AO K");
+  assert.equal(readIpa("ˈbɒt.l̩").arpabet,"B AO T AH L");
+  assert.equal(readIpa("ˈbʌʔn̩").arpabet,"B AH AH N");
+  assert.equal(readIpa("t.ʃ").arpabet,"T SH");
+  assert.ok(readIpa("mǎ").note);
   assert.ok(readIpa("???").error);
   assert.ok(readIpa("").error);
 });

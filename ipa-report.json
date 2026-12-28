@@ -1,0 +1,2110 @@
+{
+  "元音": {
+    "total": 28,
+    "han": 28,
+    "strict": 28,
+    "script": 28,
+    "both": 28,
+    "vowels": 28,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "i",
+        "roman": "i",
+        "han": "亦",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "y",
+        "roman": "i",
+        "han": "亦",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɨ",
+        "roman": "i",
+        "han": "亦",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʉ",
+        "roman": "u",
+        "han": "兀",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɯ",
+        "roman": "u",
+        "han": "兀",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "u",
+        "roman": "u",
+        "han": "兀",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɪ",
+        "roman": "i",
+        "han": "亦",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʏ",
+        "roman": "i",
+        "han": "亦",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʊ",
+        "roman": "u",
+        "han": "兀",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ø",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɘ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɵ",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɤ",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "o",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ə",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɛ",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "œ",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɜ",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɞ",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʌ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɔ",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "æ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɐ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "a",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɶ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɑ",
+        "roman": "a",
+        "han": "阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɒ",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "肺气流辅音": {
+    "total": 59,
+    "han": 59,
+    "strict": 59,
+    "script": 59,
+    "both": 59,
+    "vowels": 59,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "pa",
+        "roman": "pa",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠫᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ba",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ta",
+        "roman": "ta",
+        "han": "塔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "da",
+        "roman": "da",
+        "han": "怛",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʈa",
+        "roman": "ta",
+        "han": "塔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɖa",
+        "roman": "da",
+        "han": "怛",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ca",
+        "roman": "ka",
+        "han": "客",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɟa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ka",
+        "roman": "ka",
+        "han": "客",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɡa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "qa",
+        "roman": "ka",
+        "han": "客",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɢa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʔa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɱa",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "na",
+        "roman": "na",
+        "han": "納",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠨᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɳa",
+        "roman": "na",
+        "han": "納",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠨᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɲa",
+        "roman": "na",
+        "han": "納",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠨᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ŋa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɴa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʙa",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ra",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʀa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ⱱa",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɾa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɽa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɸa",
+        "roman": "pa",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠫᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "βa",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "fa",
+        "roman": "pa",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠫᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "va",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "θa",
+        "roman": "ta",
+        "han": "塔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ða",
+        "roman": "da",
+        "han": "怛",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "sa",
+        "roman": "sa",
+        "han": "撒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠰᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "za",
+        "roman": "sa",
+        "han": "撒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠰᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʃa",
+        "roman": "ša",
+        "han": "沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʒa",
+        "roman": "ǰa",
+        "han": "札",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠵᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʂa",
+        "roman": "ša",
+        "han": "沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʐa",
+        "roman": "ǰa",
+        "han": "札",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠵᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ça",
+        "roman": "ša",
+        "han": "沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʝa",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "xa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɣa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "χa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʁa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ħa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʕa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ha",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɦa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɬa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɮa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʋa",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɹa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɻa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ja",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɰa",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "la",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɭa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʎa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʟa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "非肺气流": {
+    "total": 14,
+    "han": 9,
+    "strict": 9,
+    "script": 9,
+    "both": 9,
+    "vowels": 9,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "ʘa",
+        "error": "不支持的音标 ʘ"
+      },
+      {
+        "ipa": "ǀa",
+        "error": "不支持的音标 ǀ"
+      },
+      {
+        "ipa": "ǃa",
+        "error": "不支持的音标 ǃ"
+      },
+      {
+        "ipa": "ǂa",
+        "error": "不支持的音标 ǂ"
+      },
+      {
+        "ipa": "ǁa",
+        "error": "不支持的音标 ǁ"
+      },
+      {
+        "ipa": "ɓa",
+        "roman": "ba",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɗa",
+        "roman": "da",
+        "han": "怛",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʄa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɠa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʛa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "pʼa",
+        "roman": "pa",
+        "han": "拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠫᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tʼa",
+        "roman": "ta",
+        "han": "塔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "kʼa",
+        "roman": "ka",
+        "han": "客",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "sʼa",
+        "roman": "sa",
+        "han": "撒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠰᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "其他符号": {
+    "total": 13,
+    "han": 13,
+    "strict": 13,
+    "script": 13,
+    "both": 13,
+    "vowels": 13,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "ʍa",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "wa",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɥa",
+        "roman": "ya",
+        "han": "牙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʜa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʢa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʡa",
+        "roman": "xa",
+        "han": "合",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɕa",
+        "roman": "ša",
+        "han": "沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʑa",
+        "roman": "ǰa",
+        "han": "札",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠵᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɺa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɧa",
+        "roman": "ša",
+        "han": "沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "k͡pa",
+        "roman": "kpa",
+        "han": "克拔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠫᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t͡sa",
+        "roman": "tsa",
+        "han": "惕撒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠰᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t͜ʃa",
+        "roman": "ča",
+        "han": "察",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠴᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "附加符号": {
+    "total": 32,
+    "han": 32,
+    "strict": 26,
+    "script": 32,
+    "both": 32,
+    "vowels": 32,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "n̥",
+        "roman": "n",
+        "han": "你",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "d̥",
+        "roman": "da",
+        "han": "怛",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "s̬",
+        "roman": "s",
+        "han": "思",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠰ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tʰ",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɔ̹",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɔ̜",
+        "roman": "o",
+        "han": "斡",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠣ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "u̟",
+        "roman": "u",
+        "han": "兀",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̠",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ë",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̽",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "n̩",
+        "roman": "an",
+        "han": "安",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̯",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ə˞",
+        "roman": "al",
+        "han": "阿勒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠᠯ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "b̤",
+        "roman": "b",
+        "han": "卜",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "b̰",
+        "roman": "b",
+        "han": "卜",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t̼",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tʷ",
+        "roman": "tya",
+        "han": "惕牙",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠲᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tʲ",
+        "roman": "tya",
+        "han": "惕牙",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠲᠶᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tˠ",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tˤ",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɫ",
+        "roman": "l",
+        "han": "勒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̝",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̞",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̘",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "e̙",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t̪",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t̺",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "t̻",
+        "roman": "t",
+        "han": "惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ẽ",
+        "roman": "e",
+        "han": "額",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "dⁿ",
+        "roman": "dan",
+        "han": "怛你",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠳᠠᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "dˡ",
+        "roman": "dal",
+        "han": "怛勒",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠳᠠᠯ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "d̚",
+        "roman": "da",
+        "han": "怛",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "韵律声调": {
+    "total": 33,
+    "han": 33,
+    "strict": 33,
+    "script": 33,
+    "both": 33,
+    "vowels": 33,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "ˈma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˌma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "maː",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "maˑ",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mă",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma.ma",
+        "roman": "mama",
+        "han": "馬馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma|ma",
+        "roman": "mama",
+        "han": "馬馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma‖ma",
+        "roman": "mama",
+        "han": "馬馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma‿ma",
+        "roman": "mama",
+        "han": "馬馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma̋",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "má",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mā",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mà",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mȁ",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mǎ",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "mâ",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma᷄",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma᷅",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma᷈",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˥",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˦",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˧",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˨",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˩",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˩˥",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˥˩",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˦˥",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˩˨",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ma˧˦˧",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ꜜma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ꜛma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "↗ma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "↘ma",
+        "roman": "ma",
+        "han": "馬",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠮᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "英语": {
+    "total": 12,
+    "han": 12,
+    "strict": 10,
+    "script": 12,
+    "both": 12,
+    "vowels": 12,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "ænˈθrɒp.ɪk",
+        "roman": "antlopik",
+        "han": "安惕捋必克",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠠᠨᠲᠯᠣᠫᠢᠬ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "/ˈwɜːd/",
+        "roman": "yeda",
+        "han": "也怛",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠶᠡᠳᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "[t͡ʃɒk]",
+        "roman": "čok",
+        "han": "輟克",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠴᠣᠬ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈbəʊt",
+        "roman": "bot",
+        "han": "孛惕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠣᠲ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈbɒt.l̩",
+        "roman": "botal",
+        "han": "孛塔勒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠣᠲᠠᠯ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈbʌt.n̩",
+        "roman": "batan",
+        "han": "拔壇",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠᠲᠠᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈbʌʔn̩",
+        "roman": "baan",
+        "han": "拔安",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠠᠠᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈkæɾi",
+        "roman": "kali",
+        "han": "客理",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠᠯᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tɹæns.ˈfɔɹ.mɚ",
+        "roman": "tlanspolme",
+        "han": "惕闌思孛勒蔑",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠯᠠᠨᠰᠫᠣᠯᠮᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈɪŋ.ɡlɪʃ",
+        "roman": "inggliša",
+        "han": "影克理沙",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠢᠩᠭᠯᠢᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈlɪt.ɫ̩",
+        "roman": "lital",
+        "han": "理塔勒",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠢᠲᠠᠯ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ˈɹɪð.m̩",
+        "roman": "lidam",
+        "han": "理怛木",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠢᠳᠠᠮ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "其他语言": {
+    "total": 13,
+    "han": 13,
+    "strict": 11,
+    "script": 13,
+    "both": 13,
+    "vowels": 13,
+    "mismatch": 0,
+    "cases": [
+      {
+        "ipa": "bʱikʂu",
+        "roman": "bikšu",
+        "han": "必克倏",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠪᠢᠬᠱᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "sɐ̃skr̩tɐ",
+        "roman": "saskalta",
+        "han": "撒思客勒塔",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠰᠠᠰᠬᠠᠯᠲᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɕi",
+        "roman": "ši",
+        "han": "食",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠱᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "tɕi",
+        "roman": "či",
+        "han": "赤",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠴᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɸɯ",
+        "roman": "pu",
+        "han": "不",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠫᠤ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɾa",
+        "roman": "la",
+        "han": "剌",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʁɔʒe",
+        "roman": "loǰe",
+        "han": "捋者",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠯᠣᠵᠡ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʃøn",
+        "roman": "šaen",
+        "han": "沙額你",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠱᠠᠡᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ty",
+        "roman": "ti",
+        "han": "惕亦",
+        "strict": false,
+        "vowels": true,
+        "script": "ᠲᠢ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ŋa",
+        "roman": "ga",
+        "han": "格",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "xɑn",
+        "roman": "xan",
+        "han": "罕",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠬᠠᠨ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ɡʊə",
+        "roman": "gua",
+        "han": "古阿",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠭᠤᠠ",
+        "mismatch": false,
+        "error": ""
+      },
+      {
+        "ipa": "ʈʂʰa",
+        "roman": "tša",
+        "han": "惕沙",
+        "strict": true,
+        "vowels": true,
+        "script": "ᠲᠱᠠ",
+        "mismatch": false,
+        "error": ""
+      }
+    ]
+  },
+  "CMUdict": {
+    "total": 135155,
+    "han": 135155,
+    "strict": 105866,
+    "script": 135155,
+    "both": 135155,
+    "vowels": 135155,
+    "mismatch": 0,
+    "issues": {}
+  }
+}

@@ -67,14 +67,17 @@ function arpabetToIpa(arpabet: string) {
       const syllable = tokens.slice(start, end);
       const stressedVowel = syllable.find((token) => /[12]$/.test(token));
       const stress = stressedVowel?.endsWith("1") ? "ˈ" : stressedVowel?.endsWith("2") ? "ˌ" : "";
-      const segments = syllable.map((token) => {
+      const segments = syllable.map((token,position) => {
         const base = token.replace(/[012]/g, "");
         if (VOWELS[base]) {
           if (base === "AH" && token.endsWith("0")) return "ə";
           if (base === "ER" && token.endsWith("0")) return "ɚ";
           return VOWELS[base];
         }
-        return CONSONANTS[base] ?? "";
+        // Separate T + SH and D + ZH from the single affricates CH and JH.
+        const previous=syllable[position-1];
+        const boundary=(previous==="T"&&base==="SH")||(previous==="D"&&base==="ZH");
+        return (boundary?".":"")+(CONSONANTS[base] ?? "");
       });
       return `${stress}${segments.join("")}`;
     })

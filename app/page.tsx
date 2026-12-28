@@ -352,9 +352,18 @@ function resolvePhoneticDraft(draft: PhoneticDraft, note: string, rank: number) 
   return unitFromDefinition(definition.text, definition, note);
 }
 
-function estimatedUnits(draft: PhoneticDraft, note: string, rank: number) {
+function estimatedUnits(draft: PhoneticDraft, note: string, rank: number): DraftUnit[] {
   const direct = resolvePhoneticDraft(draft, note, rank);
-  if (rank===2 || direct.candidates.length || !draft.onset || draft.inserted) return [direct];
+  if (rank===2 || direct.candidates.length || draft.inserted) return [direct];
+  if (draft.rhyme==="au" || draft.rhyme==="oi") {
+    const splitNote=note+" · 缺格拆韵 "+draft.rhyme+" → "+draft.rhyme.split("").join(" + ");
+    const parts=[
+      ...estimatedUnits({...draft,rhyme:draft.rhyme[0]},splitNote,rank),
+      resolvePhoneticDraft({onset:"",rhyme:draft.rhyme[1]},splitNote,rank)
+    ];
+    if(parts.every(u=>u.candidates.length))return parts;
+  }
+  if (!draft.onset) return [direct];
   const consonant = resolvePhoneticDraft({ onset: draft.onset, rhyme:"a", inserted:true },note,rank);
   const vowel = resolvePhoneticDraft({ onset:"", rhyme:draft.rhyme },note+" · 空格拆分",rank);
   return consonant.candidates.length && vowel.candidates.length ? [consonant,vowel] : [direct];
@@ -815,12 +824,12 @@ export default function Home() {
               <div className="reading-settings">
                 <label>对音方式
                   <select disabled={editingRoman} value={strategy} onChange={e=>setStrategy(e.target.value)}>
-                    <option value="approx">近似拟译</option>
+                    <option value="approx">自然拟译</option>
                     <option value="strict">严格对音</option>
-                    <option value="vowels">补元音</option>
+                    <option value="vowels">补韵展开</option>
                   </select>
                 </label>
-                <small>{editingRoman?"已手动指定转写，按学术转写查表。":strategy==="strict"?"按映射后的音节查表，不补音，缺字显示 □。":strategy==="vowels"?"给独立辅音补 a，便于逐节读出。":"优先独立辅音，缺字时尝试拆分或补 a。"}</small>
+                <small>{editingRoman?"已手动指定转写，按学术转写查表。":strategy==="strict"?"按映射后的音节查表，不补音，缺字显示 □。":strategy==="vowels"?"给独立辅音补 a，便于逐节读出。":"优先独立辅音，缺字时尝试拆韵或补 a。"}</small>
               </div>
             )}
             {mode==="romanApprox" && <div className="edit-sound">
@@ -833,7 +842,8 @@ export default function Home() {
               const options=pronunciationEntries[word]?.pronunciations??[];
               const index=pronunciationChoices[word]??0;
               const manual=Object.hasOwn(overrides,word);
-              const error=manual?readIpa(overrides[word]).error:"";
+              const edited=manual?readIpa(overrides[word]):null;
+              const error=edited?.error;
               return <div className="edit-sound" key={word}>
                 <label><span>{word} · IPA</span>
                   <input maxLength={96} aria-label={word+" 的 IPA"} spellCheck={false}
@@ -848,7 +858,7 @@ export default function Home() {
                     onChange={e=>setPronunciationChoices({...pronunciationChoices,[word]:Number(e.target.value)})}>
                     {options.map((p,i)=><option key={p.arpabet} value={i}>/{p.ipa}/</option>)}
                   </select>}
-                {error&&<small role="alert">{error}</small>}
+                {error?<small role="alert">{error}</small>:edited?.note&&<small>{edited.note}</small>}
               </div>
             })}
             {mode!=="roman"&&parsed.units.length>0&&!missingReading&&
