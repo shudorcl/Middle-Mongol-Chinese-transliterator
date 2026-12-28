@@ -893,3 +893,15 @@ footer {
     transition: none !important;
   }
 }
+.cell-ref { color:var(--muted); font-size:12px; margin:4px 0 8px; overflow-wrap:anywhere; }
+.name-options { display:flex; gap:7px; flex-wrap:wrap; margin:10px 0 18px; }
+.name-options button { max-width:100%; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:18px; background:var(--surface); }
+.name-options small { display:block; color:var(--muted); font-size:11px; }
+.name-options button[aria-pressed=true], .name-options button:hover { border-color:var(--jade); color:var(--jade); background:var(--jade-soft); }
+.cite-button { color:var(--jade); text-decoration:underline; text-underline-offset:3px; }
+.result-stats {flex-wrap:wrap}
+.yuan { font-size: 12px; margin-top: 10px; color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+.yuan summary, .yuan a { cursor: pointer; color: var(--jade); }
+.yuan section { border-left: 2px solid var(--line-strong); padding-left: 10px; margin: 10px 0; }
+.yuan strong { color: var(--ink); font-size: 16px; }
+.yuan p { margin: 4px 0; }

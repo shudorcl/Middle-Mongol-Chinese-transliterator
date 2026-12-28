@@ -89,3 +89,8 @@ export const SPECIAL_TRANSLATIONS = [
 ] as const;
 
 export const SOURCE_NOTE = "a 列與 qa、xa、γa 有時互相通用";
+
+// Row 3 has no vowel label. Keep it separate from the 23 rhyme groups.
+export const BARE_CELLS: Partial<Record<(typeof INITIAL_GROUPS)[number]["key"], string>> = {
+  n: "你", bp: "卜", qxg: "黑", k: "克", g: "克", m: "木", l: "勒", s: "思", t: "惕",
+};

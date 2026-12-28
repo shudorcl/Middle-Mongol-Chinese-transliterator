@@ -83,7 +83,7 @@ function arpabetToIpa(arpabet: string) {
 
 function pronunciationsFor(word: string) {
   const values = new Set<string>();
-  const base = dictionary[word];
+  const base = Object.hasOwn(dictionary, word) ? dictionary[word] : undefined;
   if (base) values.add(base);
   for (let index = 1; index <= 9; index += 1) {
     const alternate = dictionary[`${word}(${index})`];
@@ -98,7 +98,7 @@ function pronunciationsFor(word: string) {
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
-  const words = Array.isArray(body?.words)
+  const words: string[] = Array.isArray(body?.words)
     ? body.words
         .filter((word: unknown): word is string => typeof word === "string")
         .map((word: string) => word.toLocaleLowerCase().trim())

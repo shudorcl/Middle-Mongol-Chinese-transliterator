@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./folio.css";
 
 export const metadata: Metadata = {
   title: "中古蒙漢音譯器",
